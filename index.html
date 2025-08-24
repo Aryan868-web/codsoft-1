@@ -1,0 +1,565 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aryan | Final Year CSE Student Portfolio</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(120deg, #181c2b 0%, #1a2a3a 50%, #0e1a1f 100%);
+      background-size: 200% 200%;
+      animation: gradientMove 12s ease-in-out infinite;
+      color: #f3f6fa;
+      line-height: 1.6;
+      min-height: 100vh;
+      margin: 0;
+    }
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    main {
+      width: 98%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding-top: 100px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(24, 24, 24, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(0, 255, 255, 0.08);
+      transition: box-shadow 0.3s;
+    }
+    header .logo {
+      font-weight: 800;
+      font-size: 2rem;
+      color: #00f8ff;
+      letter-spacing: 0.08em;
+      text-shadow: 0 2px 8px #00f8ff44;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      font-weight: 500;
+      font-size: 1.1rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      color: #f3f6fa;
+      transition: background 0.3s, color 0.3s;
+      text-decoration: none;
+    }
+    nav ul li a.active,
+    nav ul li a:hover {
+      background: linear-gradient(90deg, #00f8ff 0%, #007f85 100%);
+      color: #181c2b;
+      font-weight: 700;
+      box-shadow: 0 2px 8px #00f8ff44;
+    }
+    section, .hero, .project-card, .skill-card, #contact, #resume {
+      background: rgba(24, 28, 43, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px 0 rgba(0,255,255,0.08);
+      border: 1px solid rgba(0,248,255,0.08);
+      margin-bottom: 2.5rem;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 0 24px #00f8ff33;
+    }
+    .hero .profile-pic {
+      flex: 1 1 170px;
+      max-width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 0 24px #00f8ffcc;
+      border: 4px solid #00f8ff;
+      background: #fff;
+    }
+    .hero .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero .hero-text {
+      flex: 2 1 300px;
+      color: #00f8ff;
+      font-weight: 800;
+      text-shadow: 0 2px 8px #00f8ff33;
+    }
+    .hero .hero-text h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.08em;
+    }
+    .hero .hero-text h2 {
+      font-weight: 500;
+      font-size: 1.35rem;
+      opacity: 0.92;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: #e0e0e0;
+      text-shadow: none;
+    }
+    section h2 {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      color: #00f8ff;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      text-shadow: 0 2px 8px #00f8ff33;
+    }
+    #about {
+      padding: 2rem 2.5rem;
+      box-shadow: 0 0 16px #008b8b55;
+    }
+    #about p {
+      font-size: 1.18rem;
+      color: #cfd8dc;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.7em;
+      text-align: center;
+    }
+    #skills {
+      padding: 1.5rem 1rem;
+    }
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.6rem;
+      max-width: 820px;
+      margin: auto;
+    }
+    .skill-card {
+      background: rgba(34, 34, 34, 0.85);
+      border-radius: 12px;
+      box-shadow: 0 0 16px #00f8ff33;
+      padding: 1.2rem 1.6rem;
+      width: 140px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      user-select: none;
+      border: 1.5px solid transparent;
+    }
+    .skill-card:hover {
+      transform: translateY(-10px) scale(1.04);
+      box-shadow: 0 0 32px #00f8ff99;
+      border: 1.5px solid #00f8ff;
+    }
+    .skill-icon {
+      font-size: 2.7rem;
+      color: #00f8ff;
+      margin-bottom: 0.6rem;
+      filter: drop-shadow(0 2px 8px #00f8ff44);
+    }
+    .skill-name {
+      font-weight: 700;
+      font-size: 1.13rem;
+      color: #f3f6fa;
+    }
+    #projects {
+      padding: 1.5rem 1rem;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    .project-card {
+      background: rgba(31, 31, 31, 0.85);
+      border-radius: 16px;
+      box-shadow: 0 0 24px #00f8ff33;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      user-select: none;
+      border: 1.5px solid transparent;
+    }
+    .project-card:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: 0 0 40px #00f8ff99;
+      border: 1.5px solid #00f8ff;
+    }
+    .project-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-bottom: 3px solid #00f8ff;
+    }
+    .project-content {
+      padding: 1.2rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-title {
+      font-weight: 800;
+      color: #00f8ff;
+      margin-bottom: 0.6rem;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+    }
+    .project-desc {
+      color: #b0b0b0;
+      font-size: 1.05rem;
+      flex-grow: 1;
+      margin-bottom: 1.1rem;
+    }
+    .project-links {
+      margin-top: auto;
+      display: flex;
+      justify-content: flex-start;
+      gap: 1.1rem;
+    }
+    .btn-link, .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      background: linear-gradient(90deg, #00f8ff 60%, #007f85 100%);
+      color: #181c2b;
+      font-weight: 700;
+      padding: 0.6rem 1.3rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      border: none;
+      box-shadow: 0 2px 8px #00f8ff33;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+    }
+    .btn-link:hover, .btn-download:hover {
+      background: linear-gradient(90deg, #007f85 60%, #00f8ff 100%);
+      color: #e0f7f8;
+      box-shadow: 0 4px 16px #00f8ff55;
+    }
+    .btn-link i, .btn-download i {
+      font-size: 1.1em;
+      margin-right: 0.3em;
+    }
+    #resume {
+      text-align: center;
+      padding: 2rem 2.5rem;
+    }
+    #resume p {
+      max-width: 650px;
+      margin: 0 auto 2rem auto;
+      font-size: 1.15rem;
+      color: #c9d1d4;
+    }
+    #contact {
+      padding: 2.2rem 2.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 0 18px #00a3a366;
+    }
+    #contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    #contact label {
+      font-weight: 700;
+      color: #a0f8ff;
+      margin-bottom: 0.2rem;
+    }
+    #contact input,
+    #contact textarea {
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: none;
+      background: #181c2b;
+      color: #f3f6fa;
+      font-size: 1.05rem;
+      font-family: inherit;
+      resize: vertical;
+      box-shadow: inset 0 0 8px rgba(0, 255, 255, 0.18);
+      transition: box-shadow 0.3s, background 0.3s;
+    }
+    #contact input:focus,
+    #contact textarea:focus {
+      outline: none;
+      box-shadow: 0 0 18px #00f8ffcc;
+      background: #1e2a3a;
+    }
+    #contact button {
+      background: linear-gradient(90deg, #00f8ff 60%, #007f85 100%);
+      color: #181c2b;
+      cursor: pointer;
+      padding: 0.85rem 1.2rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 0 18px #00f8ffbb;
+      transition: background 0.3s, color 0.3s;
+    }
+    #contact button:hover {
+      background: linear-gradient(90deg, #007f85 60%, #00f8ff 100%);
+      color: #e0f7f8;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.2rem;
+      margin-top: 1.3rem;
+    }
+    .social-links a {
+      font-size: 2rem;
+      color: #00f8ff;
+      transition: color 0.3s;
+      filter: drop-shadow(0 2px 8px #00f8ff33);
+    }
+    .social-links a:hover {
+      color: #07a8bb;
+    }
+    footer {
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 1rem;
+      color: #b0b0b0;
+      background: rgba(18, 18, 18, 0.85);
+      user-select: none;
+      letter-spacing: 0.04em;
+      border-top: 1px solid #00f8ff22;
+      margin-top: 2rem;
+    }
+    @media (max-width: 900px) {
+      main { width: 100%; }
+      .hero { flex-direction: column; text-align: center; }
+      .hero .hero-text { flex: none; }
+      nav ul { gap: 1rem; }
+      .skills-container { gap: 1.1rem; }
+      .skill-card { width: 110px; font-size: 0.95rem; }
+      .project-image { height: 120px; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 1.2rem 0.5rem; }
+      section, #resume, #contact { padding: 1.2rem 0.5rem; }
+      .projects-grid { gap: 1.1rem; }
+      .project-card { font-size: 0.98rem; }
+      .skill-card { padding: 0.7rem 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Aryan</div>
+    <nav>
+      <ul>
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="profile-pic" aria-label="Aryan's Profile Picture">
+        <img src="my-pic.jpg" alt="Aryan's Profile Picture" />
+      </div>
+      <div class="hero-text">
+        <h1>Aryan</h1>
+        <h2>Final Year CSE Student | Developer | Innovator</h2>
+      </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" aria-label="About Aryan">
+      <h2>About Me</h2>
+      <p>
+        I am Aryan, a passionate final year Computer Science Engineering student driven by a deep
+        fascination for technology and innovation. Coding and problem-solving are my core strengths,
+        fueling my desire to build intelligent systems and explore AI, machine learning, and web
+        development. I thrive on challenges and love transforming ideas into impactful software solutions
+        that make a difference. With a blend of creativity and technical expertise, I am ready to step
+        into the professional world and contribute to cutting-edge projects.
+      </p>
+    </section>
+    <!-- Skills Section -->
+    <section id="skills" aria-label="Aryan's Skills">
+      <h2>Skills</h2>
+      <div class="skills-container">
+        <div class="skill-card" title="Python">
+          <i class="fab fa-python skill-icon" aria-hidden="true"></i>
+          <div class="skill-name">Python</div>
+        </div>
+        <div class="skill-card" title="Java">
+          <i class="fab fa-java skill-icon" aria-hidden="true"></i>
+          <div class="skill-name">Java</div>
+        </div>
+        <div class="skill-card" title="JavaScript">
+          <i class="fab fa-js skill-icon" aria-hidden="true"></i>
+          <div class="skill-name">JavaScript</div>
+        </div>
+        <div class="skill-card" title="HTML5">
+          <i class="fab fa-html5 skill-icon" aria-hidden="true"></i>
+          <div class="skill-name">HTML5</div>
+        </div>
+        <div class="skill-card" title="CSS3">
+          <i class="fab fa-css3-alt skill-icon" aria-hidden="true"></i>
+          <div class="skill-name">CSS3</div>
+        </div>
+        <div class="skill-card" title="Machine Learning">
+          <i class="fas fa-robot skill-icon" aria-hidden="true"></i>
+          <div class="skill-name">Machine Learning</div>
+        </div>
+        <div class="skill-card" title="Problem Solving">
+          <i class="fas fa-lightbulb skill-icon" aria-hidden="true"></i>
+          <div class="skill-name">Problem Solving</div>
+        </div>
+      </div>
+    </section>
+    <!-- Projects Section -->
+    <section id="projects" aria-label="Aryan's Projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card" tabindex="0">
+          <img class="project-image" src="https://via.placeholder.com/400x150?text=Project+1" alt="Smart Attendance System Project" />
+          <div class="project-content">
+            <h3 class="project-title">Smart Attendance System</h3>
+            <p class="project-desc">
+              Developed an automated attendance system using facial recognition for seamless
+              tracking in classrooms.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/aryan/smart-attendance" target="_blank" rel="noopener" class="btn-link" aria-label="View Smart Attendance System on GitHub">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="btn-link" aria-label="View Live Demo of Smart Attendance System">
+                <i class="fas fa-external-link-alt"></i> Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" tabindex="0">
+          <img class="project-image" src="https://via.placeholder.com/400x150?text=Project+2" alt="Personal Portfolio Website" />
+          <div class="project-content">
+            <h3 class="project-title">Personal Portfolio Website</h3>
+            <p class="project-desc">
+              Designed and developed a responsive portfolio to showcase my skills, projects, and
+              experiences professionally.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/aryan/portfolio-website" target="_blank" rel="noopener" class="btn-link" aria-label="View Portfolio Website on GitHub">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="btn-link" aria-label="View Live Demo of Portfolio Website">
+                <i class="fas fa-external-link-alt"></i> Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" tabindex="0">
+          <img class="project-image" src="https://via.placeholder.com/400x150?text=Project+3" alt="AI Chatbot" />
+          <div class="project-content">
+            <h3 class="project-title">AI Chatbot</h3>
+            <p class="project-desc">
+              Built a conversational AI chatbot integrated with sentiment analysis for customer
+              support automation.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/aryan/ai-chatbot" target="_blank" rel="noopener" class="btn-link" aria-label="View AI Chatbot on GitHub">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="btn-link" aria-label="View Live Demo of AI Chatbot">
+                <i class="fas fa-external-link-alt"></i> Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- Resume Section -->
+    <section id="resume" aria-label="Resume and Achievements">
+      <h2>Resume & Achievements</h2>
+      <p>
+        Final year CSE student with solid academic record, internships in top tech firms, and
+        multiple hackathon wins. Skilled in software development, machine learning, and problem
+        solving. Download my detailed resume below.
+      </p>
+      <a href="#" class="btn-download" download="Aryan_CSE_Resume.pdf" aria-label="Download Aryan's Resume">
+        <i class="fas fa-download"></i> Download Resume
+      </a>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form id="contactForm" aria-label="Contact form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required />
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="your.email@example.com" required />
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+        <button type="submit" aria-label="Send message to Aryan">Send Message</button>
+      </form>
+      <div class="social-links" aria-label="Social media links">
+        <a href="https://github.com/aryan" target="_blank" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/aryan" target="_blank" aria-label="LinkedIn Profile"><i class="fab fa-linkedin"></i></a>
+        <a href="https://twitter.com/aryan" target="_blank" aria-label="Twitter Profile"><i class="fab fa-twitter"></i></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 Aryan. All rights reserved.
+  </footer>
+  <script>
+    // Highlight active nav link on scroll
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav ul li a");
+    window.addEventListener("scroll", () => {
+      let currentIndex = sections.length - 1;
+      sections.forEach((section, index) => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) currentIndex = index;
+      });
+      navLinks.forEach((link) => link.classList.remove("active"));
+      if (navLinks[currentIndex]) navLinks[currentIndex].classList.add("active");
+    });
+
+    // Simple contact form sender mock (no backend)
+    const form = document.getElementById("contactForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Thank you for reaching out, " + form.name.value + "! I'll get back to you soon.");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
